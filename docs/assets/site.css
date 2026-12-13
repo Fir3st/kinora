@@ -74,6 +74,7 @@ table { width: 100%; border-collapse: collapse; font-size: .95rem }
 th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line) }
 th { background: #f3f7f4; color: var(--ink) }
 td:first-child { width: 34% }
+td:first-child code { white-space: nowrap }
 .nearby { border-top: 1px solid var(--line); padding-top: 25px; margin-top: 48px; gap: 28px; font-weight: 600 }
 .nearby span { display: block; font-size: .85rem; font-weight: 400; color: var(--muted) }
 .nearby [rel=next] { margin-left: auto; text-align: right }
@@ -100,6 +101,7 @@ td:first-child { width: 34% }
   h1 + p { font-size: 1.04rem }
   h2 { font-size: 1.35rem; margin-top: 32px }
   article img { margin-top: 20px }
+  pre { white-space: pre-wrap; padding: 14px; font-size: .93rem }
   .nearby { font-size: .9rem }
   th, td { padding: 9px 6px; font-size: .88rem }
 }
