@@ -1,0 +1,30 @@
+# Real sources, imports and local publisher state stay off GitHub.
+*.kinora.json
+*.ged
+*.gedcom
+!tests/rodina.ged
+public.json
+state.json
+state.tmp
+receipt.json
+jobs/
+preview/
+.openai/
+
+# Local tools and Pages output
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+_site/
+.jekyll-cache/
+.jekyll-metadata
+*.log
+
+# Local service configuration
+.env*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx

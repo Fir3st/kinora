@@ -1,0 +1,91 @@
+{% assign chapters = site.pages | where: 'lang', page.lang | sort: 'order' %}
+{% assign translations = site.pages | where: 'chapter', page.chapter | sort: 'lang' %}
+{% assign home = chapters | first %}
+{% if page.lang == 'cs' %}
+  {% assign docs = 'Dokumentace' %}
+  {% assign menu = 'Kapitoly' %}
+  {% assign jump = 'Přejít na obsah' %}
+  {% assign toc = 'Na této stránce' %}
+  {% assign languages = 'Jazyk' %}
+{% else %}
+  {% assign docs = 'Documentation' %}
+  {% assign menu = 'Chapters' %}
+  {% assign jump = 'Skip to content' %}
+  {% assign toc = 'On this page' %}
+  {% assign languages = 'Language' %}
+{% endif %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · Kinora</title>
+  {% for version in translations %}
+  <link rel="alternate" hreflang="{{ version.lang }}" href="{{ version.url | absolute_url }}">
+  {% endfor %}
+  <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <script defer src="{{ '/assets/guide.js' | relative_url }}"></script>
+</head>
+<body>
+  <a class="skip" href="#guide">{{ jump }}</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="{{ home.url | relative_url }}">
+        <img src="{{ '/assets/mark.svg' | relative_url }}" width="34" height="34" alt="">Kinora
+      </a>
+      <span class="label">{{ docs }}</span>
+      <a class="repo" href="https://github.com/Fir3st/kinora">GitHub
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+      <nav class="languages" aria-label="{{ languages }}">
+        {% for version in translations %}
+        <a lang="{{ version.lang }}" hreflang="{{ version.lang }}" href="{{ version.url | relative_url }}"
+          {% if version.lang == page.lang %}aria-current="page"{% endif %}>{% if version.lang == 'cs' %}Čeština{% else %}English{% endif %}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <div class="wrap body">
+    <nav class="chapters" aria-label="{{ menu }}">
+      <button hidden type="button" aria-expanded="false" aria-controls="chapters">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+        {{ menu }}
+      </button>
+      <div id="chapters">
+        {% for item in chapters %}
+        <a href="{{ item.url | relative_url }}" {% if item.chapter == page.chapter %}aria-current="page"{% endif %}>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            {% case item.chapter %}
+            {% when 'index' %}<path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+            {% when 'tree' %}<path d="M9 2h6v5H9z M2 17h6v5H2z M16 17h6v5h-6z M12 7v5m-7 5v-5h14v5"/>
+            {% when 'gedcom' %}<path d="M5 3h10l4 4v14H5zM14 3v5h5m-7 2v7m-3-3 3 3 3-3"/>
+            {% when 'mcp' %}<path d="M10 3c0 6-2 9-8 10 6 1 8 3 9 9 1-6 3-8 9-9-6-1-9-4-10-10ZM19 2v6m-3-3h6"/>
+            {% when 'drive' %}<path d="M6 18a5 5 0 01-.3-10A7 7 0 0119 10a4 4 0 010 8Z"/>
+            {% when 'sites' %}<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>
+            {% when 'development' %}<path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/>
+            {% endcase %}
+          </svg>
+          {{ item.title }}
+        </a>
+        {% endfor %}
+      </div>
+    </nav>
+    <main id="guide" tabindex="-1">
+      <article>{{ content }}</article>
+      <nav class="nearby" aria-label="{{ menu }}">
+        {% assign previous = page.order | minus: 2 %}
+        {% if previous >= 0 %}
+          {% assign before = chapters[previous] %}
+          <a rel="prev" href="{{ before.url | relative_url }}"><span>{% if page.lang == 'cs' %}Předchozí{% else %}Previous{% endif %}</span>{{ before.title }}</a>
+        {% endif %}
+        {% assign after = chapters[page.order] %}
+        {% if after %}<a rel="next" href="{{ after.url | relative_url }}"><span>{% if page.lang == 'cs' %}Další{% else %}Next{% endif %}</span>{{ after.title }}</a>{% endif %}
+      </nav>
+    </main>
+    <nav class="contents" hidden aria-label="{{ toc }}">
+      <strong>{{ toc }}</strong>
+    </nav>
+  </div>
+</body>
+</html>

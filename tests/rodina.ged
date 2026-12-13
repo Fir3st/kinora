@@ -1,0 +1,31 @@
+0 HEAD
+1 SOUR Zkouska
+1 GEDC
+2 VERS 7.0
+0 @I1@ INDI
+1 NAME František /Malý/
+1 SEX M
+1 BIRT
+2 DATE 19 JUN 1890
+2 PLAC Boskovice
+1 NOTE Rodinná poznámka
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Ludmila /Malá/
+1 SEX F
+1 BIRT
+2 DATE 1892
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Zdeněk /Malý/
+1 SEX M
+1 BIRT
+2 DATE 1917
+1 FAMC @F1@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 MARR
+2 DATE 1916
+0 TRLR

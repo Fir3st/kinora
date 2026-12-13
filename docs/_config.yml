@@ -1,0 +1,8 @@
+title: Kinora
+url: https://fir3st.github.io
+baseurl: /kinora
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-relative-links
