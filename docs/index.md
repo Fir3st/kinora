@@ -11,6 +11,10 @@ Rodokmen můžete upravovat v prohlížeči i přes AI agenta. Nejdřív si vyzk
 
 ![Cvičný strom Novákových s portréty tří generací](assets/kinora.webp)
 
+## Začít s agentem
+
+[Spusťte nastavení Kinory](backup.md) a požádejte agenta, aby nabídl připojená úložiště. Schválíte konkrétní místo pro zálohu. Vývojářské klíče nepotřebujete. Změny na webu můžete mezitím dál ukládat do hlavního souboru.
+
 ## Spuštění na počítači
 
 [Stáhněte Kinoru z GitHubu](https://github.com/Fir3st/kinora/archive/refs/heads/main.zip) a rozbalte archiv. Ve složce s `README.md` a adresářem `dist` spusťte tento příkaz. Stačí Python 3.
@@ -34,7 +38,7 @@ Otevřete [Kinoru v prohlížeči](http://127.0.0.1:43819/). Okno terminálu nec
 
 V nabídce **Úložiště** zvolte **Nový rodokmen**, zadejte název a vyberte úložiště. Pokud už máte rodokmen z jiné aplikace, použijte [import GEDCOM](gedcom.md).
 
-- **Synchronizovaná složka** ukládá změny do vybraného souboru `.kinora.json` v desktopovém Chromu nebo Edge. Uložte jej mimo složku projektu a mimo webový adresář.
+- **Uložit hlavní soubor** ukládá změny do vybraného souboru `.kinora.json` v desktopovém Chromu nebo Edge. Uložte jej mimo složku projektu a mimo webový adresář.
 - **Disk Google** umožní [spolupráci s příbuznými](drive.md) s vlastními účty a různými právy.
 - **Stáhnout samostatný soubor** vytvoří oddělenou kopii. Pro další přímé úpravy ji otevřete znovu pro zápis.
 

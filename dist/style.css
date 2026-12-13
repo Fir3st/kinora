@@ -105,6 +105,12 @@ p{color:#496156}
 hr{border:none;border-top:1px solid var(--edge);margin:10px 0}
 .choices button{min-height:54px;font-size:1rem}
 .choices .icon{color:var(--green)}
+.backup,.request{background:var(--light);border-radius:14px;padding:18px}
+.backup{display:grid;gap:12px}
+.backup h3{display:flex;align-items:center;gap:9px;color:var(--green)}
+.backup p{color:#334f44}
+.body summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--green);font-weight:550}
+.body details button{margin-top:10px;width:100%}
 .body label{display:grid;font-size:.9rem;font-weight:550;gap:5px}
 .body input,.body select,.body textarea{width:100%;min-height:44px;border:1px solid #c5d3c9;border-radius:9px;padding:10px 12px;background:white;font-size:1rem;font-weight:400}
 .body select{appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,#486555 50%) right 17px top 51%/5px 5px no-repeat,linear-gradient(135deg,#486555 50%,transparent 50%) right 12px top 51%/5px 5px no-repeat}

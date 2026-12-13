@@ -5,6 +5,8 @@ import { once } from 'node:events'
 import { createInterface } from 'node:readline'
 import { Readable } from 'node:stream'
 import { request } from 'node:http'
+import { mkdir, mkdtempDisposable, readFile, realpath } from 'node:fs/promises'
+import { join } from 'node:path'
 import { connectAgent } from '../dist/bridge.mjs'
 import { executeTool } from '../dist/tools.mjs'
 import { Workspace } from '../dist/workspace.mjs'
@@ -17,13 +19,16 @@ const meta = {
 }
 
 async function start(t) {
-  const child = spawn(process.execPath, ['mcp.mjs'], {
+  const tmp = await mkdtempDisposable('./kinora-bridge-test-')
+  const home = await realpath(tmp.path)
+  const child = spawn(process.execPath, ['mcp.mjs','--home',home], {
     cwd: new URL('../', import.meta.url), stdio: ['pipe', 'pipe', 'inherit'], env: {}
   })
   const finished = once(child, 'close')
   t.after(async () => {
     child.stdin.end()
     const [exit] = await finished
+    await tmp.remove()
     assert.equal(exit, 0)
   })
   const replies = createInterface({ input: child.stdout })[Symbol.asyncIterator]()
@@ -43,7 +48,7 @@ async function start(t) {
   assert.equal(discovery.result.resultType, 'complete')
   assert.deepEqual(discovery.result.capabilities, { tools: {} })
   assert.ok(discovery.result.supportedVersions.includes('2026-07-28'))
-  return { send, next, ask, input: child.stdin }
+  return { send, next, ask, input: child.stdin, home }
 }
 
 async function legacy(t) {
@@ -231,4 +236,34 @@ test('stdio to the browser bridge and back persists an edit and reports a later 
   await disconnect()
   const status = await ask(4, 'tools/call', { _meta: meta, name: 'kinora_status' })
   assert.equal(JSON.parse(status.result.content[0].text).connected, false)
+})
+
+test('agent offers a folder before pairing, creates an approved local tree and reports backup only to the paired tab', async t => {
+  const { ask, home } = await start(t)
+  const tools = (await ask(2,'tools/list',{_meta:meta})).result.tools
+  assert.ok(tools.some(t=>t.name==='kinora_cloud'))
+  const call = async (id,args) => (await ask(id,'tools/call',{_meta:meta,name:'kinora_cloud',arguments:args})).result
+  const result = async (id,args) => {
+    const response = await call(id,args)
+    assert.equal(response.isError,false,response.content[0].text)
+    return JSON.parse(response.content[0].text)
+  }
+  await mkdir(join(home,'Dropbox'))
+  const discovery = await result(3,{action:'discover'})
+  assert.equal(discovery.folders[0].label,'Dropbox')
+  assert.deepEqual(discovery.backups,[])
+  const create = {action:'create',title:'Rodina Test'}
+  assert.equal((await call(4,create)).isError,true)
+  const local = await result(5,{...create,approved:true})
+  const copy = await result(6,{action:'connect',mountId:discovery.folders[0].id,source:local.source,approved:true})
+  assert.equal(copy.status,'folder')
+  const tree = JSON.parse(await readFile(join(home,'Dropbox',copy.name)))
+  assert.equal(tree.title,'Rodina Test')
+  const {tab} = await pair()
+  const check = {treeId:tree.id,revision:tree.revision}
+  assert.equal((await post('backup',crypto.randomUUID(),check)).status,403)
+  assert.deepEqual(await (await post('backup',tab,check)).json(),{state:'folder'})
+  assert.equal((await fetch(origin+'/cloud.mjs')).status,404)
+  assert.equal((await fetch(origin+'/sync.json')).status,404)
+  assert.equal((await post('end',tab)).status,204)
 })

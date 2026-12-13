@@ -3,7 +3,7 @@ layout: default
 lang: cs
 chapter: development
 title: Vývoj a ověření
-order: 7
+order: 8
 ---
 # Vývoj a ověření Kinory
 
@@ -18,6 +18,7 @@ Prohlížeč, server MCP a proces vydávání sdílejí stejný datový model. V
 | `dist/workspace.mjs`, `drive.mjs` | Otevřené stromy, dočasné změny, zápis do souboru a přístup k Disku Google. |
 | `dist/gedcom.mjs` | Čtení a zápis GEDCOM. |
 | `mcp.mjs`, `dist/bridge.mjs`, `dist/tools.mjs` | Místní server, spojení s kartou a nástroje agenta. |
+| `cloud.mjs`, `mounts.mjs`, `skills/setup/SKILL.md` | Souhlas se zálohou, vyhledání složek, sledování souborů a ověření přenosu. |
 | `publish.mjs`, `dist/public.mjs` | Výběr schválených údajů, sestavení webu a fronta nasazení. |
 
 **Adresář `dist` obsahuje přímo zdrojové soubory webu.** V repozitáři má `dist/release.json` hodnotu `null` pro cvičný strom. Sestavení určená pro návštěvníky vznikají jinde. [Původ grafiky a portrétů](https://github.com/Fir3st/kinora/blob/main/artwork.md) je popsaný samostatně.

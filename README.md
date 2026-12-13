@@ -8,6 +8,8 @@ Kinora lets a family maintain its own family tree in a browser or through an AI 
 
 ## Česky
 
+Chcete zálohovat bez vývojářských klíčů? V pluginu Kinora zvolte **Setup** nebo požádejte agenta „Spusť Kinoru a nabídni mi připojená úložiště pro zálohu.“ [Návod k instalaci a záloze](docs/backup.md) vysvětluje, jak schválit složku nebo účet a ověřit první kopii.
+
 V Kinoře můžete sestavit rodokmen, importovat GEDCOM a propojit záznamy společného předka ve stromech různých vlastníků. Přes MCP můžete totéž úložiště zpřístupnit agentovi v Codexu nebo Claude. Pro veřejný web vybírá vlastník jednotlivá jména, roky a vazby.
 
 V kořeni projektu spusťte místní náhled pomocí Pythonu 3. Na [místní adrese](http://127.0.0.1:43819/) se otevře cvičný strom Novákových. Vyzkoušejte [soubor GEDCOM se třemi osobami](tests/rodina.ged).
@@ -19,6 +21,8 @@ python3 -m http.server 43819 --directory dist --bind 127.0.0.1
 **Rodinná data ukládejte mimo repozitář.** Zdroj obsahuje také poznámky, fotografie a historii smazaných údajů. Na GitHub Pages je jen dokumentace. Rodokmen se vydává samostatně přes agenta vlastníka.
 
 ## English
+
+For backups without developer keys, run **Setup** in the Kinora plugin or ask your agent “Start Kinora and offer my connected storage services for a backup.” The [installation and backup guide](docs/en/backup.md) explains how to approve a folder or account and verify the first copy.
 
 Start the local preview with the Python 3 command above from the project root. Open [Kinora locally](http://127.0.0.1:43819/) and explore the fictional Novák family. The browser app requires no package installation. Try importing the [three-person GEDCOM sample](tests/rodina.ged).
 
@@ -32,6 +36,7 @@ Start the local preview with the Python 3 command above from the project root. O
 | [Práce s rodokmenem](docs/tree.md) | [Managing a tree](docs/en/tree.md) |
 | [GEDCOM a zálohy](docs/gedcom.md) | [GEDCOM and backups](docs/en/gedcom.md) |
 | [Agenti přes MCP](docs/mcp.md) | [Agents and MCP](docs/en/mcp.md) |
+| [Záloha přes agenta](docs/backup.md) | [Back up with an agent](docs/en/backup.md) |
 | [Disk Google a sdílení](docs/drive.md) | [Google Drive and sharing](docs/en/drive.md) |
 | [Vydávání na Sites](docs/sites.md) | [Publishing to Sites](docs/en/sites.md) |
 | [Vývoj a ověření](docs/development.md) | [Development and testing](docs/en/development.md) |

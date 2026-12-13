@@ -76,5 +76,10 @@ export async function connectAgent(execute, onDisconnect) {
     onDisconnect(error)
   }
   listen(response.body).catch(failed)
+  disconnect.backup = async (treeId,revision) => {
+    const response = await post('backup',{treeId,revision})
+    if (!response.ok) throw Error('Stav kopie není dostupný.')
+    return (await response.json()).state
+  }
   return disconnect
 }

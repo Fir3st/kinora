@@ -3,7 +3,7 @@ layout: default
 lang: cs
 chapter: sites
 title: Vydávání na Sites
-order: 6
+order: 7
 ---
 # Publikace celé Site z každé změny
 

@@ -3,7 +3,7 @@ layout: default
 lang: en
 chapter: sites
 title: Publishing to Sites
-order: 6
+order: 7
 ---
 # Publish a complete Kinora Site for each revision
 

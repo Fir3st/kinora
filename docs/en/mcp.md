@@ -11,6 +11,8 @@ Kinora's local Model Context Protocol (MCP) server connects an AI client to a br
 
 Pair only a client you trust and open only the trees needed for the task. Tool results enter the model's context and may remain in chat history. Consider the privacy of living relatives before sharing their records. A link between people in separate trees grants no additional file permissions.
 
+The [Kinora plugin](backup.md) bundles this server. If it is installed, skip manual configuration. Before pairing a tab, `kinora_cloud` can create a local file and set up, check or disconnect an owner-approved backup. Disconnecting the tab leaves the local folder watcher running while the server is active. Editing family records still requires a paired tab.
+
 ## Configure one local client
 
 Keep a local copy of Kinora with `mcp.mjs` and the `dist` directory together. Use Node.js 24 or later if available. Replace the example path with the absolute path to your copy of `mcp.mjs`. If your client cannot find Node.js, replace `node` with its absolute path as well.

@@ -14,7 +14,7 @@ Soubor GEDCOM použijte pro přenos mezi genealogickými aplikacemi. Pro úplnou
 1. Stáhněte [cvičný soubor rodina.ged](https://raw.githubusercontent.com/Fir3st/kinora/main/tests/rodina.ged). Pokud se zobrazí jako text, uložte stránku jako `rodina.ged`.
 2. V Kinoře zvolte **Import GEDCOM**. Do pole **Soubor GEDCOM** vložte soubor a jako **Název rodokmenu** zadejte „Malí“.
 3. Klikněte na **Zkontrolovat import**. V přehledu očekávejte **3 osoby a 1 rodinu**. Případná **Upozornění** rozbalte a posuďte před uložením.
-4. Zvolte [Disk Google](drive.md) nebo **Synchronizovaná složka**. Volba **Stáhnout samostatný soubor** uloží kopii, kterou musíte následně otevřít.
+4. Zvolte **Uložit hlavní soubor** nebo [přímé sdílení přes Disk Google](drive.md). Volba **Stáhnout samostatný soubor** uloží kopii, kterou musíte následně otevřít.
 5. Otevřete profil Zdeňka Malého, narozeného roku 1917. Jeho rodiči jsou František Malý a Ludmila Malá. V jejich rodině zkontrolujte sňatek z roku 1916.
 
 Každý import vytvoří nový strom s vlastní identitou. Při opakovaném importu tedy vzniknou dva nezávislé rodokmeny. Společného předka lze [propojit mezi stromy](drive.md).

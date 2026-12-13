@@ -14,7 +14,7 @@ Use GEDCOM to transfer a family tree between genealogy applications. For a full 
 1. Download the [sample rodina.ged file](https://raw.githubusercontent.com/Fir3st/kinora/main/tests/rodina.ged). If the browser displays plain text, save it as `rodina.ged`.
 2. In Kinora, select **Import GEDCOM**. Choose the file under **Soubor GEDCOM** (GEDCOM file). Enter “Malí” under **Název rodokmenu** (Tree name).
 3. Click **Zkontrolovat import** (Check import). Expect **3 people and 1 family**. Expand **Upozornění** (Warnings) if present and review them before saving.
-4. Choose [Google Drive](drive.md) or **Synchronizovaná složka** (Synced folder). **Stáhnout samostatný soubor** (Download standalone file) saves a separate copy that you need to open afterwards.
+4. Choose **Uložit hlavní soubor** (Save main file) or [direct Google Drive sharing](drive.md). **Stáhnout samostatný soubor** (Download standalone file) saves a separate copy that you need to open afterwards.
 5. Find Zdeněk Malý, born in 1917. His parents are František Malý and Ludmila Malá. Check their family record for a marriage in 1916.
 
 Each import creates a new tree with its own identity. Importing the same file twice creates two independent trees. You can [link a common ancestor across trees](drive.md).

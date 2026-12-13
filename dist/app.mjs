@@ -148,7 +148,9 @@ window.addEventListener('resize',()=>{ if (camera.graph) draw() })
 async function commit(changes,expected,selected=focus) {
   const updated = await workspace.commit(entry.tree.id,expected,changes)
   activate(updated,selected)
-  notice(updated.kind==='demo'?'Upraveno v cvičném stromu v této kartě.':'Uloženo. Vydání webu čeká na agenta vlastníka.')
+  notice(updated.kind==='demo'?'Upraveno v cvičném stromu v této kartě.':
+    updated.kind==='file'?'Uloženo do hlavního souboru. Stav zálohy najdete v Úložišti.':
+    'Uloženo. Vydání webu čeká na agenta vlastníka.')
 }
 
 Object.assign(actions,{
@@ -372,16 +374,52 @@ function openRecord(kind,storage,record) {
   activate(workspace.open(kind,storage,record))
 }
 const fileOptions = {types:[{description:'Rodokmen Kinora',accept:{'application/json':['.json']}}]}
+const backupMessages = {
+  none:'Pro tento strom zatím není zapnutá záloha.',
+  folder:'Kopie je v synchronizované složce. Přenos do cloudu ověřte v aplikaci služby.',
+  verified:'Agent ověřil kopii této revize v cloudu.',
+  queued:'Hlavní soubor je uložený. Kopie čeká na synchronizaci.',
+  unconfirmed:'Přenos čeká na ověření. Požádejte agenta o kontrolu před dalším zápisem.',
+  offline:'Kopii se nepodařilo ověřit. Zkontrolujte připojení úložiště.',
+  conflict:'Kopie se liší. Porovnejte obě verze s agentem před další synchronizací.'
+}
+async function showBackupState() {
+  const state = $('#backupState')
+  if (!state || !disconnect || entry.kind!=='file') return
+  state.textContent = 'Zjišťuji stav zálohy…'
+  try {
+    const result = await disconnect.backup(entry.tree.id,entry.tree.revision)
+    state.textContent = backupMessages[result] ?? backupMessages.offline
+  } catch { state.textContent = backupMessages.offline }
+}
+const setupRequest = 'Spusť Kinoru a zkontroluj zálohy. Pokud ještě žádnou nemám, nabídni mi připojená úložiště a před zapnutím se mě zeptej.'
+actions.backup = () => {
+  modal('Záloha přes agenta',
+    block('V chatu s Kinorou spusťte nastavení nebo pošlete tuto zprávu.')+
+    '<p class="request">'+esc(setupRequest)+'</p>'+
+    btn('copyRequest','Kopírovat zprávu','agent','primary')+
+    block('Agent nabídne dostupné účty a složky. Potvrďte, kam smí ukládat úplnou kopii včetně fotek, poznámek a historie. Hlavní soubor zůstane u vás.')+
+    block('Bez agenta můžete dál ukládat do hlavního souboru. Při dalším spuštění Kinory v chatu agent zkontroluje čekající změny.')+
+    '<a href="https://fir3st.github.io/kinora/backup.html" target="_blank" rel="noopener noreferrer">Jak připojit Kinoru k agentovi</a>')
+}
+actions.copyRequest = async () => {
+  await navigator.clipboard.writeText(setupRequest)
+  $('#modalTitle').textContent = 'Zpráva zkopírována'
+}
 actions.storage = () => {
   const local = window.showOpenFilePicker
-  modal('Úložiště',`<div class="choices">
-    ${drive ? btn('pickDrive','Otevřít z Disku Google','cloud')+btn('signout','Odpojit Disk Google','close')
-      :btn('login','Připojit Disk Google','cloud')}
+  modal('Úložiště',`<section class="backup">
+    <h3>${icon('cloud')} Cloudová záloha</h3>
+    <p id="backupState" role="status">Agent vám nabídne připojené služby, třeba Disk Google nebo Dropbox. Hlavní soubor zůstane u vás.</p>
+    ${btn('backup','Záloha přes agenta','agent','primary')}
+    </section><div class="choices">
     ${local?btn('pickFile','Otevřít soubor pro úpravy','folder'):''}
     ${btn('readFile','Otevřít jen pro čtení','eye')}
-    <hr>${btn('create','Nový rodokmen','plus')+btn('import','Import GEDCOM','upload')}</div>
-    ${block('Pro publikaci přes Sites musí vlastník sledovat soubor .kinora.json v synchronizované složce.')}
+    ${btn('create','Nový rodokmen','plus')+btn('import','Import GEDCOM','upload')}</div>
+    ${drive ? btn('pickDrive','Otevřít z Disku Google','cloud','outline')+btn('signout','Odpojit Disk Google','close')
+      :'<details><summary>Přímé sdílení na Disku Google</summary>'+block('Pro instalace s vlastním nastavením Google Cloud. Pro zálohu přes agenta toto nastavení nepotřebujete.')+btn('login','Připojit Disk Google','cloud','outline')+'</details>'}
     ${local?'':block('Pro přímé ukládání do souborů otevřete Kinoru v desktopovém Chromu nebo Edge.')}`)
+  void showBackupState()
 }
 actions.pickFile = async () => {
   const [handle] = await window.showOpenFilePicker(fileOptions)
@@ -430,15 +468,16 @@ function saveAs(tree,warnings=[]) {
   const summary = `<h3>${esc(tree.title)}</h3><p>Osob ${tree.people.length}, rodin ${tree.families.length}.</p>
     ${warnings.length?`<details><summary>Upozornění (${warnings.length})</summary>${warnings.map(block).join('')}</details>`:''}`
   modal('Uložit nový rodokmen',summary+
-    `<div class="choices">${btn('saveDrive','Disk Google','cloud')}
-    ${window.showSaveFilePicker?btn('saveFile','Synchronizovaná složka','folder'):''}
-    ${btn('saveCopy','Stáhnout samostatný soubor','download')}</div>`+
-    block('Po uložení nastavte u vlastníka sledování tohoto souboru pro nasazování na Sites.'))
+    block('Uložte hlavní soubor do svého počítače. V Úložišti pak můžete s agentem přidat zálohu na Disk Google, Dropbox nebo jinam.')+
+    (window.showSaveFilePicker?btn('saveFile','Uložit hlavní soubor','folder','primary'):'')+
+    btn('saveCopy','Stáhnout samostatný soubor','download','outline')+
+    (drive?btn('saveDrive','Disk Google','cloud','outline'):
+      '<details><summary>Přímé sdílení na Disku Google</summary>'+btn('saveDrive','Disk Google','cloud','outline')+'</details>'))
   const save = async(kind,storage)=>{
     stopAgent()
     const saved = await workspace.persist(kind,storage,tree)
     activate(saved)
-    notice('Soubor uložen. Pro vydání je potřeba agent vlastníka.')
+    notice(kind==='file'?'Uloženo. Cloudovou zálohu můžete zapnout v Úložišti.':'Soubor uložen na Disk Google.')
   }
   actions.saveDrive = ()=>drive?save('drive',drive):actions.login(()=>saveAs(tree,warnings))
   actions.saveFile = async ()=>{
@@ -540,7 +579,8 @@ actions.agent = () => {
   const web = document.modelContext?.registerTool
   const local = location.origin === agentOrigin
   modal('AI agent',active?block('Připojený agent má přístup k otevřeným souborům podle vašich práv.')+btn('stop','Odpojit agenta','close','outline'):
-    block('V Codexu nebo Claude přidejte místní MCP server Kinory příkazem node mcp.mjs z projektu. Pak otevřete '+agentOrigin+' a připojte svůj soubor.')+
+    btn('backup','Záloha přes agenta','cloud','outline')+
+    block('Spusťte Kinoru v Codexu nebo Claude. Pro úpravy otevřete '+agentOrigin+' a vyberte hlavní soubor.')+
     block('Připojený agent může číst všechny otevřené soubory a rovnou do nich zapisovat podle vašich práv. Každá změna čeká na vydání vlastníkem.')+
     (!ready?btn('storage','Otevřít vlastní strom','folder','primary'):
       (local?btn('attach','Připojit přes MCP','agent','primary'):'')+(web?btn('web','Povolit WebMCP','link','outline'):''))+

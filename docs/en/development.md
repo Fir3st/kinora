@@ -3,7 +3,7 @@ layout: default
 lang: en
 chapter: development
 title: Development and testing
-order: 7
+order: 8
 ---
 # Development and testing
 
@@ -18,6 +18,7 @@ The browser, MCP server and publisher share a data model. Run them from a reposi
 | `dist/workspace.mjs`, `drive.mjs` | Open trees, drafts, local saves and Google Drive access. |
 | `dist/gedcom.mjs` | GEDCOM reader and writer. |
 | `mcp.mjs`, `dist/bridge.mjs`, `dist/tools.mjs` | Local server, browser connection and agent tools. |
+| `cloud.mjs`, `mounts.mjs`, `skills/setup/SKILL.md` | Backup consent, folder discovery, the local watcher and transfer verification. |
 | `publish.mjs`, `dist/public.mjs` | Selection of approved values, site builds and deployment queue. |
 
 **The `dist` directory contains the web app's source files.** The repository's `dist/release.json` contains `null` to load the practice tree. Visitor builds go into a separate directory. See the [artwork and portrait sources](https://github.com/Fir3st/kinora/blob/main/artwork.md).

@@ -11,6 +11,10 @@ Edit a family tree in your browser or through an AI agent. Start with three gene
 
 ![The sample Novák tree with portraits of three generations](../assets/kinora.webp)
 
+## Start with an agent
+
+[Run Kinora setup](backup.md) and ask the agent to offer connected storage. Approve a specific backup destination without generating developer keys. You can keep saving edits to the main file in the meantime.
+
 ## Run Kinora locally
 
 [Download Kinora from GitHub](https://github.com/Fir3st/kinora/archive/refs/heads/main.zip) and unzip it. Open a terminal in the folder containing `README.md` and `dist`. Run the following command using Python 3.
@@ -34,7 +38,7 @@ Open [Kinora in your browser](http://127.0.0.1:43819/). Keep the terminal open w
 
 Choose **Úložiště** (Storage), select **Nový rodokmen** (New tree), name it and choose where to save it. If you already have a tree in another app, [import a GEDCOM file](gedcom.md).
 
-- **Synchronizovaná složka** (Synced folder) saves changes to a selected `.kinora.json` file in desktop Chrome or Edge. Store the file outside the project and any web directory.
+- **Uložit hlavní soubor** (Save main file) saves changes to a selected `.kinora.json` file in desktop Chrome or Edge. Store the file outside the project and any web directory.
 - **Disk Google** (Google Drive) lets you [collaborate with relatives](drive.md) who have their own accounts and permissions.
 - **Stáhnout samostatný soubor** (Download a standalone file) makes an independent copy. Reopen it with write access to edit it in place.
 

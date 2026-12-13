@@ -11,6 +11,8 @@ Agent používá otevřenou kartu na stejném počítači. Karta načte rodokmen
 
 **Spárujte pouze důvěryhodného klienta a otevřete jen stromy určené pro danou práci.** Informace vrácené nástroji se dostanou do kontextu modelu a případně do historie konverzace. Pro práci s reálnými daty zvažte zejména soukromí žijících členů rodiny. Propojení osob neposkytuje přístup do dalšího souboru.
 
+[Plugin Kinora](backup.md) obsahuje tento server. Pokud ho již používáte, nepřidávejte ho podruhé. Nástroj `kinora_cloud` funguje i před spárováním karty. Umožňuje vytvořit místní soubor a po souhlasu vlastníka zapnout, ověřit nebo odpojit zálohu. Záloha pokračuje i po odpojení karty, dokud běží její místní sledování. Práva k úpravám údajů v rodokmenu se dál řídí spárovanou kartou.
+
 ## Nastavení klienta
 
 Stačí místní kopie Kinory včetně složky `dist` a Node.js, doporučujeme verzi 24 nebo novější. Nastavte jeden klient na počítači. Nahraďte cestu absolutní cestou k souboru `mcp.mjs`. Pokud aplikace nevidí Node.js, použijte absolutní cestu i místo `node`.

@@ -3,11 +3,13 @@ layout: default
 lang: cs
 chapter: drive
 title: Disk Google a sdílení
-order: 5
+order: 6
 ---
 # Disk Google pro Kinoru
 
 Každý rodokmen má vlastní soubor `.kinora.json`. Stránka může být veřejná, soubory rodiny zůstávají na Disku jednotlivých vlastníků. Přístup kontroluje Google na každém požadavku. Propojení osob ve dvou stromech samo o sobě nikomu nedá přístup k druhému souboru.
+
+Pro druhou kopii rodokmenu použijte [zálohu přes agenta bez vývojářských klíčů](backup.md). Následující nastavení využijete pro přímé sdílení a úpravy společného souboru z webu.
 
 ## Jednorázové nastavení pro provozovatele
 
@@ -19,7 +21,7 @@ Každý rodokmen má vlastní soubor `.kinora.json`. Stránka může být veřej
 
 ## Připojení a výběr souboru
 
-1. V nabídce **Úložiště** zvolte **Připojit Disk Google**. Vyplňte **OAuth Client ID** a **Klíč Google Picker** pro svou instalaci. Pokud používáte i [místní MCP](mcp.md), povolte pro něj adresu `http://127.0.0.1:43187`.
+1. V nabídce **Úložiště** rozbalte **Přímé sdílení na Disku Google** a zvolte **Připojit Disk Google**. Vyplňte **OAuth Client ID** a **Klíč Google Picker** pro svou instalaci. Pokud používáte i [místní MCP](mcp.md), povolte pro něj adresu `http://127.0.0.1:43187`.
 2. Stiskněte **Přihlásit přes Google**. Přihlaste se vlastním účtem a povolte práci s vybranými soubory.
 3. Pro existující soubor zvolte **Otevřít z Disku Google** a vyberte soubor s příponou `.kinora.json`. Pro nový strom zvolte **Nový rodokmen**, vyplňte název a přes **Vybrat úložiště** pokračujte na **Disk Google**. Stejnou možnost máte po [importu GEDCOM](gedcom.md).
 

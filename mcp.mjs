@@ -3,14 +3,16 @@ import { readFile } from 'node:fs/promises'
 import { once } from 'node:events'
 import { agentOrigin } from './dist/bridge.mjs'
 import { toolDefinitions } from './dist/tools.mjs'
+import { Cloud, cloudTool, onboarding } from './cloud.mjs'
 
 const address = new URL(agentOrigin)
-const help = 'Otevřete ' + agentOrigin + ', načtěte rodokmen a připojte agenta.'
-const serverInfo = { name: 'kinora', version: '1.0.0' }
+const cloud = new Cloud(process.argv[2] === '--home' ? process.argv[3] : undefined)
+const help = onboarding + ' Pro editaci otevřete ' + agentOrigin + ', načtěte rodokmen a připojte agenta.'
+const serverInfo = { name: 'kinora', version: '1.1.0' }
 const capabilities = { tools: {} }
 const versions = ['2026-07-28', '2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const statusTool = {
-  name: 'kinora_status', description: 'Zjistí připojení ke kartě Kinory a adresu pro připojení.',
+  name: 'kinora_status', description: 'Zjistí připojení ke kartě Kinory a adresu pro připojení. ' + onboarding,
   inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   annotations: { readOnlyHint: true }
 }
@@ -34,7 +36,12 @@ function finish(value, failed = false) {
   if (!call) return
   pending = undefined
   clearTimeout(call.timer)
-  if (!call.cancelled) call.respond(value, failed)
+  if (!call.cancelled) {
+    if (!failed && call.name === 'kinora_edit' && value?.kind === 'file') {
+      value.backup = 'Check kinora_cloud discover for this tree and complete any approved queued backup now.'
+    }
+    call.respond(value, failed)
+  }
 }
 
 function detach() {
@@ -91,7 +98,7 @@ function receive(line) {
     return send({ supportedVersions: versions, capabilities, serverInfo, instructions: help })
   }
   if (method === 'ping') return send({})
-  if (method === 'tools/list') return send({ tools: [statusTool, ...toolDefinitions] })
+  if (method === 'tools/list') return send({ tools: [statusTool, ...toolDefinitions, cloudTool] })
   if (method !== 'tools/call') return fail(-32601, 'Neznámá metoda.')
 
   const { name, arguments: args = {} } = params
@@ -101,7 +108,16 @@ function receive(line) {
   if (!isObject(args)) return fail(-32602, 'Vstup nástroje musí být objekt.')
   if (name === statusTool.name) {
     if (Object.keys(args).length) return fail(-32602, 'Tento nástroj nemá argumenty.')
-    return respond({ connected: Boolean(tab), url: agentOrigin, help: tab ? undefined : help })
+    return respond({ connected: Boolean(tab), url: agentOrigin, help: tab ? onboarding : help })
+  }
+  if (name === cloudTool.name) {
+    if (pending) return respond('Vyčkejte na dokončení operace.',true)
+    void cloud.run(args).then(result=>respond(result),error=>{
+      const message = error instanceof SyntaxError ? 'Poškozený soubor Kinory.' :
+        error.code ? 'Úložiště není dostupné. Zkontrolujte soubor a práva.' : error.message
+      respond(message,true)
+    })
+    return
   }
   if (!toolDefinitions.some(tool => tool.name === name)) return fail(-32602, 'Neznámý nástroj.')
   if (!tab) return respond(help, true)
@@ -163,6 +179,11 @@ async function serve(request, response) {
     chunks.push(chunk)
   }
   const body = JSON.parse(Buffer.concat(chunks).toString())
+  if (url === '/agent/backup' && tab?.binding === binding) {
+    const state = await cloud.status(body.treeId,body.revision)
+    response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({state}))
+    return
+  }
   if (tab?.binding !== binding || !pending || body?.seq !== pending.seq) return end(409)
   if (url === '/agent/claim' && !pending.claimed) {
     pending.claimed = true
@@ -178,6 +199,7 @@ async function serve(request, response) {
 }
 
 async function serveAgent() {
+  const watcher = cloud.watch()
   // Enforce the limit before a newline arrives, including for a broken client.
   process.stdin.setEncoding('utf8')
   let parts = [], size = 0
@@ -195,6 +217,7 @@ async function serveAgent() {
     }
   }
   detach()
+  clearInterval(watcher)
   server.close()
   server.closeAllConnections()
 }

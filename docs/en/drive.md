@@ -3,11 +3,13 @@ layout: default
 lang: en
 chapter: drive
 title: Google Drive and sharing
-order: 5
+order: 6
 ---
 # Use Google Drive with Kinora
 
 Each family tree lives in its own `.kinora.json` file on the owner's Google Drive. Visitors to a public Kinora site can see its published edition. To work with the source, each person signs in to Google and opens a file they have permission to access. Linking two people across trees grants no access to the other file.
+
+For a second copy, [back up with an agent without developer keys](backup.md). The following setup is for sharing a single file and editing it directly from the web app.
 
 ## Set up Google access for a deployment
 
@@ -21,7 +23,7 @@ The site operator sets this up once. Independent installations can use separate 
 
 ## Connect and open a tree
 
-1. Select **Úložiště** (Storage), then **Připojit Disk Google** (Connect Google Drive).
+1. Select **Úložiště** (Storage), expand **Přímé sdílení na Disku Google** (Direct Google Drive sharing), then select **Připojit Disk Google** (Connect Google Drive).
 2. Enter the deployment's **OAuth Client ID** and **Klíč Google Picker** (Google Picker key). Select **Přihlásit přes Google** (Sign in with Google). Sign in with your own account and allow access to selected files.
 3. To open an existing tree, select **Otevřít z Disku Google** (Open from Google Drive) and choose its `.kinora.json` file. With [`drive.file`](https://developers.google.com/workspace/drive/api/guides/api-specific-auth), choosing the file grants that installation access within your own permissions.
 4. To start a tree instead, select **Nový rodokmen** (New family tree), enter a name, choose **Vybrat úložiště** (Choose storage) and select **Disk Google** (Google Drive). You can also use **Import GEDCOM**, review the import and choose **Disk Google**.

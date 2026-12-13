@@ -1,0 +1,11 @@
+{
+  "name": "kinora",
+  "version": "1.1.0",
+  "description": "Manage a Kinora family tree and back it up to connected cloud storage.",
+  "mcpServers": {
+    "kinora": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp.mjs"]
+    }
+  }
+}

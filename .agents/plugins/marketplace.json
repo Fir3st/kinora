@@ -1,0 +1,12 @@
+{
+  "name": "kinora-tools",
+  "interface": { "displayName": "Kinora" },
+  "plugins": [
+    {
+      "name": "kinora",
+      "source": { "source": "url", "url": "https://github.com/Fir3st/kinora.git", "ref": "main" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
